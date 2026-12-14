@@ -5,7 +5,8 @@ import {
   Play, Pause, RotateCcw, 下载, Film, Type, Shapes, BarChart3,
   Layers, Sparkles, Settings2, Monitor, Smartphone, Square, Upload,
   ChevronDown, Plus, Trash2, Eye, EyeOff, Lock, Unlock, ArrowUp,
-  ArrowDown, KeyRound, Image as ImageIcon, FileImage, X, 保存, FolderOpen, 复制
+  ArrowDown, KeyRound, Image as ImageIcon, FileImage, X, 保存,
+  FolderOpen, 复制
 } from 'lucide-react'
 import './style.css'
 
