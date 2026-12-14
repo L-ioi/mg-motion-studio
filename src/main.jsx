@@ -2,10 +2,10 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import JSZip from 'jszip'
 import {
-  Play, Pause, RotateCcw, Download, Film, Type, Shapes, BarChart3,
+  Play, Pause, RotateCcw, 下载, Film, Type, Shapes, BarChart3,
   Layers, Sparkles, Settings2, Monitor, Smartphone, Square, Upload,
   ChevronDown, Plus, Trash2, Eye, EyeOff, Lock, Unlock, ArrowUp,
-  ArrowDown, KeyRound, Image as ImageIcon, FileImage, X, Save, FolderOpen, Copy
+  ArrowDown, KeyRound, Image as ImageIcon, FileImage, X, 保存, FolderOpen, 复制
 } from 'lucide-react'
 import './style.css'
 
@@ -232,7 +232,26 @@ function App(){
         <div className="stage"><div className="canvasWrap"><canvas ref={canvasRef}/></div><div className="stageMeta"><span><i/>实时渲染</span><span>{dims[0]} × {dims[1]} PX</span><span>30 FPS</span><span>ALPHA READY</span></div></div>
         <div className="timeline"><div className="transport"><button className="play" onClick={()=>setPlaying(!playing)}>{playing?<Pause size={17}/>:<Play size={17}/>}</button><span className="timecode">{time.toFixed(2)}s <em>/ {params.duration.toFixed(1)}s</em></span><div className="scrub"><input aria-label="时间轴" type="range" min="0" max={params.duration} step=".01" value={Math.min(time,params.duration)} onChange={e=>seek(+e.target.value)}/><div className="ticks"><span>00:00</span><span>{(params.duration/2).toFixed(1)}s</span><span>{params.duration.toFixed(1)}s</span></div></div><button className="iconBtn" onClick={()=>{setTime(0);setPlaying(false)}}><RotateCcw size={16}/></button></div>
           <div className="keyframeBar"><div><KeyRound size={14}/> <b>关键帧</b><small>选中图层后，在当前时间记录属性</small></div><button className="keyBtn" onClick={addKeyframe}><Plus size={14}/> 添加关键帧</button></div>
-          <div className="keyframeTrack">{(selectedLayer?.keyframes||[]).length===0?<span className="emptyTrack">暂无关键帧 · 调整图层属性后点击「添加关键帧」</span>:(selectedLayer.keyframes||[]).map((k,i)=><button key={i} className="keyDot" style={{left:`${k.time/params.duration*100}%`}} title={`${k.time.toFixed(2)}s`} onClick={()=>seek(k.time)}><i/> <span>{k.time.toFixed(2)}s</span><Copy size={10} onClick={e=>{e.stopPropagation();duplicateKeyframe(i)}}/><X size={10} onClick={e=>{e.stopPropagation();deleteKeyframe(i)}}/></button>)}</div>
+          <div className="keyframeTrack">
+            {(selectedLayer?.keyframes || []).length === 0 ? (
+              <span className="emptyTrack">暂无关键帧 · 调整图层属性后点击「添加关键帧」</span>
+            ) : (
+              (selectedLayer.keyframes || []).map((k, i) => (
+                <button
+                  key={i}
+                  className="keyDot"
+                  style={{ left: (k.time / params.duration * 100) + '%' }}
+                  title={(k.time.toFixed(2)) + 's'}
+                  onClick={() => seek(k.time)}
+                >
+                  <i />
+                  <span>{k.time.toFixed(2)}s</span>
+                  <Copy size={10} onClick={e => { e.stopPropagation(); duplicateKeyframe(i); }} />
+                  <X size={10} onClick={e => { e.stopPropagation(); deleteKeyframe(i); }} />
+                </button>
+              ))
+            )}
+          </div>
         </div>
       </section>
       <aside className="inspector">
