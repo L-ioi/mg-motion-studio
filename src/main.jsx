@@ -190,7 +190,7 @@ function App(){
       const webm=new Blob(chunks,{type:mime})
       try{
         const form=new FormData();form.append('video',webm,'mg-video.webm')
-        const response=await fetch(`${import.meta.env.VITE_MP4_API_URL || 'http://localhost:3001'}/api/convert-mp4',{method:'POST',body:form})
+        const response=await fetch(`${import.meta.env.VITE_MP4_API_URL || 'http://localhost:3001'}/api/convert-mp4`,{method:'POST',body:form})
         if(!response.ok)throw new Error('FFmpeg service not available')
         downloadBlob(await response.blob(),'mg-video.mp4');setNotice('MP4 视频已导出。')
       }catch(e){downloadBlob(webm,'mg-video.webm');setNotice('MP4 转码服务不可用，已下载 WebM。请启动 npm run server 并安装 FFmpeg 后再导出 MP4。')}
